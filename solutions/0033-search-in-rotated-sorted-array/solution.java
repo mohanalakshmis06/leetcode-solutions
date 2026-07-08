@@ -1,30 +1,33 @@
 class Solution {
-    public int search(int[] nums, int target) {
-        int n=nums.length;
-        if (n==0)
-        return -1;
-        int low=0;
-        int high=n-1;
+    public int bin(int[] nums,int target,int low,int high)
+    {
         while(low<=high)
         {
-            int mid=(low+high)/2;
-            if (nums[mid]==target)
-            return mid;
-            else if (nums[low]<=nums[mid])
+        int mid=low+(high-low)/2;
+        if(nums[mid]==target)
+        return mid;
+        else if(nums[low]<=nums[mid])
+        {
+            if(nums[low]<=target&&nums[mid]>=target)
             {
-                if ((nums[low]<=target)&&(nums[mid]>=target))
                 high=mid-1;
-                else
+            }
+            else
+            low=mid+1;
+        }
+        else
+        {
+            if(nums[mid]<=target&&nums[high]>=target)
+            {
                 low=mid+1;
             }
             else
-            {
-                if ((nums[mid]<=target)&&(nums[high]>=target))
-                low=mid+1;
-                else
-                high=mid-1;
-            }
+            high=mid-1;
+        }
         }
         return -1;
+    }
+    public int search(int[] nums, int target) {
+        return bin(nums,target,0,nums.length-1);
     }
 }
