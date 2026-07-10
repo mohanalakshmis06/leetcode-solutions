@@ -1,2 +1,2 @@
 # Write your MySQL query statement below
-Select Person.firstName, Person.lastName,Address.state,Address.city from Person Left outer join Address on Person.personId=Address.personId;
+Select p.firstName, p.lastName,a.city,a.state from Person p left join Address a on p.personId=a.personId;
