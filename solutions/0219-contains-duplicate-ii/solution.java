@@ -1,14 +1,14 @@
 class Solution {
     public boolean containsNearbyDuplicate(int[] nums, int k) {
-        Map<Integer,Integer> seen=new HashMap<>();
+        Map<Integer,Integer> map=new HashMap<>();
         for(int i=0;i<nums.length;i++)
         {
-            int val=nums[i];
-            if(seen.containsKey(val) && Math.abs(i-seen.get(val))<=k)
+            if(map.containsKey(nums[i]))
             {
+                if(Math.abs(i-map.get(nums[i]))<=k)
                 return true;
             }
-            seen.put(val,i);
+            map.put(nums[i],i);
         }
         return false;
     }
