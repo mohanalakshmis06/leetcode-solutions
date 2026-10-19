@@ -1,35 +1,29 @@
 class Solution {
-    public void sinkisland(char[][] grid,int r,int c)
+    public void dfs(int r,int c,char[][] grid)
     {
-        int rows=grid.length;
-        int cols=grid[0].length;
-        if(r<0||r>=rows||c<0||c>=cols||grid[r][c]=='0')
-        {
+        if(r<0 || r>=grid.length || c<0 || c>=grid[0].length || grid[r][c]=='0') //•  Once you sink the current cell by setting grid[r][c] = '0', your code immediately calls dfs(r-1, c, grid) (Up). If that cell happens to be water ('0'), your function won't stop! It will just sink it to '0' again and continue searching indefinitely until the computer runs out of stack memory.
+
             return;
-        }
+        //sink the island as mark for the visited land
         grid[r][c]='0';
-        sinkisland(grid,r-1,c);//up
-        sinkisland(grid,r+1,c);//down
-        sinkisland(grid,r,c-1);//left
-        sinkisland(grid,r,c+1);//right
+        dfs(r-1,c,grid);//up
+        dfs(r+1,c,grid);//down
+        dfs(r,c-1,grid);//left
+        dfs(r,c+1,grid);//right
     }
     public int numIslands(char[][] grid) {
-        int rows=grid.length;
-        if(rows==0)
-        return 0;
-        int cols=grid[0].length;
-        int islandcount=0;
-        for(int r=0;r<rows;r++)
+        int count=0;
+        for(int i=0;i<grid.length;i++)
         {
-            for(int c=0;c<cols;c++)
+            for(int j=0;j<grid[0].length;j++)
             {
-                if(grid[r][c]=='1')
+                if(grid[i][j]=='1')
                 {
-                    islandcount++;
-                    sinkisland(grid,r,c);
+                count++;
+                dfs(i,j,grid);
                 }
             }
         }
-        return islandcount;
+        return count;
     }
 }
